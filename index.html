@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d32">
+  <meta name="description" content="كن مع القرآن — رفيقك للمصحف والورد والمعجم والمكتبة.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>كن مع القرآن</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">۞</span><div><h1>كن مع القرآن</h1><p>رفيق يومك إلى كتاب الله</p></div></div>
+    <button id="installBtn" class="outline" hidden>تثبيت التطبيق</button>
+  </header>
+  <main>
+    <section class="welcome panel">
+      <p class="eyebrow">بسم الله الرحمن الرحيم</p>
+      <h2>واجعل للقرآن نصيبًا من يومك</h2>
+      <p>مساحة هادئة للقراءة والمتابعة والتعلّم.</p>
+    </section>
+    <nav class="tabs" aria-label="أقسام التطبيق">
+      <button class="tab active" data-view="home">الرئيسية</button>
+      <button class="tab" data-view="mushaf">المصحف</button>
+      <button class="tab" data-view="dictionary">المعجم</button>
+      <button class="tab" data-view="library">المكتبة</button>
+      <button class="tab" data-view=" wird">الورد</button>
+      <button class="tab" data-view="settings">الإعدادات</button>
+    </nav>
+    <section id="home" class="view active">
+      <div class="grid">
+        <article class="panel"><h3>المصحف الشريف</h3><p>واجهة القراءة قيد ربط نص المصحف بمصدر موثوق.</p><button data-go="mushaf">افتح المصحف</button></article>
+        <article class="panel"><h3>معجم مفردات القرآن</h3><p>ابحث عن المفردة ومواضعها ومعناها وسياقها بعد ربط قاعدة موثقة.</p><button data-go="dictionary">افتح المعجم</button></article>
+        <article class="panel"><h3>مكتبة الكتب</h3><p>قائمة أولية بكتب نافعة، مع إتاحة القراءة والتنزيل عند توفير نسخ قانونية.</p><button data-go="library">افتح المكتبة</button></article>
+        <article class="panel"><h3>وردك اليومي</h3><p>حدّد هدفًا يوميًا وتابع التزامك به.</p><button data-go="wird">نظّم وردك</button></article>
+      </div>
+    </section>
+    <section id="mushaf" class="view panel"><h2>المصحف الشريف</h2><p class="notice">هذا القسم ينتظر ربط نص قرآني مضبوط من مصدر موثوق. لن نعرض نصًا غير موثّق على أنه آيات القرآن.</p></section>
+    <section id="dictionary" class="view panel"><h2>معجم مفردات القرآن</h2><label for="wordSearch">ابحث عن كلمة قرآنية</label><input id="wordSearch" type="search" placeholder="اكتب المفردة هنا"><p class="notice">سيظهر البحث ومواضع الآيات والمعاني بعد إضافة قاعدة بيانات موثوقة ومراجعة مصادرها.</p></section>
+    <section id="library" class="view panel"><h2>مكتبة الكتب</h2><p>كتب مقترحة للإضافة بنسخ موثوقة ومسموح بتداولها:</p><ul id="books">
+      <li>مدارج السالكين — ابن قيم الجوزية</li><li>زاد المعاد — ابن قيم الجوزية</li><li>الداء والدواء — ابن قيم الجوزية</li><li>الفوائد — ابن قيم الجوزية</li><li>الوابل الصيب — ابن قيم الجوزية</li><li>مفتاح دار السعادة — ابن قيم الجوزية</li><li>إغاثة اللهفان — ابن قيم الجوزية</li>
+    </ul><p class="notice">روابط القراءة والتنزيل وملفات PDF لم تُضف بعد؛ لن نضع روابط غير متحققة أو نسخًا مخالفة لحقوق النشر.</p></section>
+    <section id="wird" class="view panel"><h2>الورد اليومي</h2><label for="goal">هدفك اليومي (صفحات)</label><input id="goal" type="number" min="1" max="604" value="5"><button id="saveGoal">حفظ الهدف</button><p id="goalStatus" aria-live="polite"></p></section>
+    <section id="settings" class="view panel"><h2>إعدادات القراءة</h2><label for="fontSize">حجم الخط: <output id="fontValue">24</output>px</label><input id="fontSize" type="range" min="18" max="36" value="24"><label for="lineHeight">تباعد الأسطر</label><input id="lineHeight" type="range" min="14" max="24" value="18"><label for="theme">المظهر</label><select id="theme"><option value="paper">ورقي</option><option value="light">فاتح</option><option value="dark">ليلي</option></select></section>
+  </main>
+  <footer>اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
