@@ -1,0 +1,10 @@
+const $=s=>document.querySelector(s);const $$=s=>document.querySelectorAll(s);
+function showView(name){$$('.view').forEach(v=>v.classList.toggle('active',v.id===name));$$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view.trim()===name));}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view.trim())));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
+const goal=$('#goal'),status=$('#goalStatus');goal.value=localStorage.getItem('quranGoal')||'5';$('#saveGoal').addEventListener('click',()=>{const n=Math.max(1,Math.min(604,Number(goal.value)||5));localStorage.setItem('quranGoal',n);goal.value=n;status.textContent='تم حفظ هدفك اليومي: '+n+' صفحات.';});
+const font=$('#fontSize'),line=$('#lineHeight'),theme=$('#theme');font.value=localStorage.getItem('quranFont')||'24';line.value=localStorage.getItem('quranLine')||'18';theme.value=localStorage.getItem('quranTheme')||'paper';
+function applySettings(){document.documentElement.style.fontSize=font.value+'px';document.documentElement.style.lineHeight=(Number(line.value)/10);document.body.classList.remove('dark','light');if(theme.value!=='paper')document.body.classList.add(theme.value);$('#fontValue').value=font.value;localStorage.setItem('quranFont',font.value);localStorage.setItem('quranLine',line.value);localStorage.setItem('quranTheme',theme.value);}
+[font,line,theme].forEach(x=>x.addEventListener('input',applySettings));applySettings();
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#installBtn').hidden=false;});$('#installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('#installBtn').hidden=true;});
+if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
